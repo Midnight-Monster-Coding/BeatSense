@@ -1,0 +1,4 @@
+.firebase/
+.qodo/
+node_modules/
+hosting..cache

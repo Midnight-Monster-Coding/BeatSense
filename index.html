@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="HbnYYKILxQrSoIICkVS1IwurgayqLW8w3G5G7B6DsGY" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1c22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BeatSense</title>
+<!--logo-->
+<link rel="icon"  href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png?v=2" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon.png?v=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     SPLASH
+════════════════════════════════ -->
+<div id="splash">
+  <div class="sp-wrapper">
+    <div class="sp-ring sp-ring-3"></div>
+    <div class="sp-ring sp-ring-2"></div>
+    <div class="sp-ring sp-ring-1"></div>
+    <div class="sp-disc">
+      <span class="mi sp-icon">graphic_eq</span>
+    </div>
+  </div>
+  <div class="splash-title">BeatSense</div>
+  <div class="splash-sub">Powered by DarkBeats</div>
+</div>
+
+<!-- ════════════════════════════════
+     APP
+════════════════════════════════ -->
+<div id="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-icon"><span class="mi">graphic_eq</span></div>
+    <span class="logo-name">BeatSense</span>
+    <div class="hgap"></div>
+  </div>
+
+  <!-- Pages -->
+  <div class="scroll-area" id="scrollArea">
+
+    <!-- ══ LISTEN ══ -->
+    <div class="page on" id="pg-listen">
+      <p class="listen-tagline">Tap to identify</p>
+      <h2 class="listen-heading">What's that<br><span>song?</span></h2>
+
+      <div class="mic-container" id="micContainer">
+        <div class="mic-ring mic-ring-3"></div>
+        <div class="mic-ring mic-ring-2"></div>
+        <div class="mic-ring mic-ring-1"></div>
+        <div class="processing-ring"></div>
+        <button class="mic-btn" onclick="toggleListen()">
+          <div class="mic-btn-inner">
+            <span class="mi" id="micIcon">mic</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="soundwave" id="soundwave">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="listen-status" id="listenStatus">Tap the button to identify music</p>
+    </div>
+
+    <!-- ══ LIBRARY ══ -->
+    <div class="page" id="pg-library">
+
+      <!-- NOW PLAYING card — hidden until a song is detected -->
+      <div class="now-playing-wrap" id="nowPlayingWrap" style="display:none">
+        <div class="np-label">NOW PLAYING</div>
+
+        <!-- Hero art (blurred bg + sharp center art) -->
+        <div class="np-hero" id="npHero">
+          <div class="np-art-blur" id="npArtBlur"></div>
+          <div class="np-art-center">
+            <div class="np-art-ph" id="npArtPh"><span class="mi">album</span></div>
+            <img id="npArtImg" alt="">
+            <div class="np-playing-badge" id="npBadge">
+              <span class="np-dot"></span><span class="np-dot"></span><span class="np-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Song info -->
+        <div class="np-info">
+          <div class="np-title" id="npTitle">—</div>
+          <div class="np-artist" id="npArtist">—</div>
+          <div class="np-meta" id="npMeta"></div>
+          <div class="np-score" id="npScore" style="display:none">
+            <span class="mi">verified</span>
+            <span id="npScoreText">Match found</span>
+          </div>
+        </div>
+
+        <!-- Progress bar
+             np-bar-bg  : oversized touch target (padding extends tap zone)
+             np-bar-track : the visible sunken groove
+             np-bar-fill  : gradient fill
+             np-bar-thumb : scrubber handle (sibling of track, not inside it)
+        -->
+        <div class="np-progress">
+          <div class="np-times">
+            <span id="npCurrent">0:00</span>
+            <span id="npTotal">0:30</span>
+          </div>
+          <div class="np-bar-bg" id="npBarBg">
+            <div class="np-bar-track">
+              <div class="np-bar-fill" id="npBarFill" style="width:0%"></div>
+            </div>
+            <div class="np-bar-thumb" id="npBarThumb" style="left:0%"></div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="np-controls">
+          <button class="np-ctrl-btn" onclick="shareResult()">
+            <span class="mi">share</span>
+          </button>
+          <button class="np-play-btn" id="npPlayBtn" onclick="togglePreview()">
+            <span class="mi" id="npPlayIcon">play_arrow</span>
+          </button>
+          <button class="np-ctrl-btn" onclick="identifyAgain()">
+            <span class="mi">refresh</span>
+          </button>
+        </div>
+
+        <!-- DarkBeats button -->
+        <button class="darkbeats-btn" onclick="openInDarkBeats()">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+            <path d="M4 12C4 7 7.6 3 12 3C16.4 3 20 7 20 12" stroke="#ff5722" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="2" y="10" width="5" height="7" rx="2" fill="#ff5722"/>
+            <rect x="17" y="10" width="5" height="7" rx="2" fill="#ff5722"/>
+          </svg>
+          Play Full Song on DarkBeats
+        </button>
+      </div>
+
+      <!-- Empty state when library is empty -->
+      <div class="lib-empty" id="libEmpty">
+        <span class="mi">library_music</span>
+        <p>Your identified songs<br>will appear here</p>
+        <button class="lib-empty-btn" onclick="navTo('listen')">
+          <span class="mi">mic</span> Identify a Song
+        </button>
+      </div>
+
+      <!-- Recent / History -->
+      <div class="lib-recent-wrap" id="libRecentWrap" style="display:none">
+        <div class="lib-recent-header">
+          <span class="lib-recent-title">Recent</span>
+          <button class="lib-clear-btn" onclick="clearHistory()">
+            <span class="mi">delete_outline</span>
+          </button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+    </div><!-- /pg-library -->
+
+    <!-- ══ SETTINGS ══ -->
+    <div class="page" id="pg-settings">
+      <div class="section-title">Settings</div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Playback</div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-icon si-orange"><span class="mi">music_note</span></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title">Preview Autoplay</div>
+              <div class="settings-row-sub">Play 30s preview after detection</div>
+            </div>
+            <label class="tog-switch">
+              <input type="checkbox" checked id="previewToggle" onchange="persistSettings()">
+              <span class="tog-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">DarkBeats Integration</div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-icon si-orange"><span class="mi">link</span></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title">DarkBeats URL</div>
+              <div class="settings-row-sub" id="darkbeatsUrlLabel">Not configured</div>
+            </div>
+            <div class="settings-row-action" onclick="editDarkbeatsUrl()" style="cursor:pointer">
+              <span class="mi" style="color:var(--violet);font-size:18px">edit</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-icon si-blue"><span class="mi">open_in_new</span></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title">Open in same tab</div>
+              <div class="settings-row-sub">Stay in DarkBeats after redirect</div>
+            </div>
+            <label class="tog-switch">
+              <input type="checkbox" id="sameTabToggle" onchange="persistSettings()">
+              <span class="tog-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">About</div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-icon si-violet"><span class="mi">info</span></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title">BeatSense</div>
+              <div class="settings-row-sub">v2.2 · ACRCloud + Shazam + iTunes · DarkBeats</div>
+            </div>
+          </div>
+          <div class="settings-row" style="cursor:pointer" onclick="clearHistory()">
+            <div class="settings-row-icon si-danger"><span class="mi">delete_forever</span></div>
+            <div class="settings-row-text">
+              <div class="settings-row-title" style="color:var(--danger)">Clear All History</div>
+              <div class="settings-row-sub">Remove all identified songs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /pg-settings -->
+
+  </div><!-- /scroll-area -->
+
+  <!-- Bottom Nav: Listen | Library | Settings -->
+  <div class="bottom-nav">
+    <button class="nav-item on" id="nav-listen" onclick="navTo('listen')">
+      <span class="mi">mic</span>
+      <span>Listen</span>
+    </button>
+    <button class="nav-item" id="nav-library" onclick="navTo('library')">
+      <span class="mi">library_music</span>
+      <span>Library</span>
+    </button>
+    <button class="nav-item" id="nav-settings" onclick="navTo('settings')">
+      <span class="mi">tune</span>
+      <span>Settings</span>
+    </button>
+  </div>
+
+</div><!-- /app -->
+
+<!-- DarkBeats URL Modal -->
+<div class="modal-bg" id="urlModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-title">DarkBeats URL</div>
+    <div class="sheet-sub">Enter your DarkBeats instance URL</div>
+    <input class="api-key-input" type="url" id="darkbeatsUrlInput"
+           placeholder="https://your-darkbeats.app">
+    <button class="sheet-btn" onclick="saveDarkbeatsUrl()">
+      <span class="mi" style="color:var(--violet)">save</span> Save
+    </button>
+    <button class="sheet-btn sheet-cancel" onclick="closeModal('urlModal')">Cancel</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
